@@ -11,7 +11,7 @@ from sqlalchemy import pool
 # Import context Alembic untuk konfigurasi dan eksekusi migration environment.
 from alembic import context
 # Import SQLModel agar metadata model aplikasi bisa dipakai autogenerate migration.
-from sqlmodel import SQLModel
+from sqlmodel import SQLModel #add kode tambahan
 # Import model Product supaya metadata tabel `product` terdaftar saat autogenerate.
 from app.models.database import Product
 
@@ -24,9 +24,9 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # Menetapkan metadata target agar Alembic tahu struktur tabel yang harus dibandingkan.
-target_metadata = SQLModel.metadata
+target_metadata = SQLModel.metadata #add kode tambahan
 # Override URL DB agar migrasi mengarah ke SQLite lokal project ini.
-config.set_main_option("sqlalchemy.url", "sqlite:///database.db")
+config.set_main_option("sqlalchemy.url", "sqlite:///database.db")  #add kode tambahan
 
 
 # Menjalankan migration dalam mode offline (tanpa koneksi database langsung).
